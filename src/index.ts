@@ -11,6 +11,10 @@ export {
 } from "./components/form/button";
 export { HarRating } from "./components/form/rating";
 export { HarSegmentedControl } from "./components/form/segmented-control";
+export { HAR_CHECKBOX, HarCheckbox, HarCheckboxCard, HarCheckboxGroup } from "./components/form/checkbox";
+export { HAR_RADIO, HarRadio, HarRadioCard, HarRadioGroup } from "./components/form/radio";
+export { HarSearchField } from "./components/form/search-field";
+export { HarSlider } from "./components/form/slider";
 export { HarSwitch } from "./components/form/switch";
 
 // Data Display
@@ -40,6 +44,7 @@ export { HarPopupConfirm } from "./components/feedback/popup-confirm";
 export { HarProgress } from "./components/feedback/progress";
 export { HarSkeleton } from "./components/feedback/skeleton";
 export { HarSpinner } from "./components/feedback/spinner";
+export { HarTooltip } from "./components/feedback/tooltip";
 
 // Charts
 export { HarPie } from "./components/charts/pie";
