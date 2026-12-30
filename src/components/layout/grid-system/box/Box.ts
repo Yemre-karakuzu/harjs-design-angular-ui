@@ -13,7 +13,7 @@ const DIRECTION_CLASS = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     "[class]": "_boxClassName()",
-    "[style.gap]": "ToLength(gap())",
+    "[style.gap]": "_gap()",
   },
   template: `<ng-content />`,
 })
@@ -22,6 +22,6 @@ export class HarBox {
   readonly gap = input<Length>();
 
   // variables
-  protected readonly ToLength = STYLE.ToLength;
+  protected readonly _gap = computed(() => STYLE.ToLength(this.gap()));
   protected readonly _boxClassName = computed(() => `har-box ${DIRECTION_CLASS[this.direction()]}`);
 }

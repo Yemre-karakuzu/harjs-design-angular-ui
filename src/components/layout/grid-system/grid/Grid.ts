@@ -8,15 +8,7 @@ import STYLE from "../../../../libs/infrastructure/shared/STYLE";
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     "[class]": "_gridClassName()",
-    "[style.--har-grid-cols]": "isCount(columns()) ? columns() : null",
-    "[style.--har-grid-rows]": "isCount(rows()) ? rows() : null",
-    "[style.grid-template-columns]": "isCount(columns()) ? null : columns()",
-    "[style.grid-template-rows]": "isCount(rows()) ? null : rows()",
-    "[style.gap]": "ToLength(gap())",
-    "[style.row-gap]": "ToLength(rowGap())",
-    "[style.column-gap]": "ToLength(columnGap())",
-    "[style.width]": "ToLength(width())",
-    "[style.height]": "ToLength(height())",
+    "[style]": "_style()",
   },
   template: `<ng-content />`,
 })
@@ -38,8 +30,15 @@ export class HarGrid {
   readonly inline = input(false, { transform: booleanAttribute });
 
   // variables
-  protected readonly isCount = isCount;
-  protected readonly ToLength = STYLE.ToLength;
+  protected readonly _style = computed(() =>
+    STYLE.Compact({
+      [isCount(this.columns()) ? "--har-grid-cols" : "grid-template-columns"]: this.columns(),
+      [isCount(this.rows()) ? "--har-grid-rows" : "grid-template-rows"]: this.rows(),
+      gap: STYLE.ToGap(this.gap(), this.rowGap(), this.columnGap()),
+      width: STYLE.ToLength(this.width()),
+      height: STYLE.ToLength(this.height()),
+    }),
+  );
   protected readonly _gridClassName = computed(() =>
     [
       "har-grid",

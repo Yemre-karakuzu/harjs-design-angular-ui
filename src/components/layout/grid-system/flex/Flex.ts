@@ -7,15 +7,7 @@ import STYLE from "../../../../libs/infrastructure/shared/STYLE";
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     "[class]": "_flexClassName()",
-    "[style.flex]": "flex()",
-    "[style.flex-grow]": "flexGrow()",
-    "[style.flex-shrink]": "flexShrink()",
-    "[style.flex-basis]": "ToLength(flexBasis())",
-    "[style.gap]": "ToLength(gap())",
-    "[style.row-gap]": "ToLength(rowGap())",
-    "[style.column-gap]": "ToLength(columnGap())",
-    "[style.width]": "ToLength(width())",
-    "[style.height]": "ToLength(height())",
+    "[style]": "_style()",
   },
   template: `<ng-content />`,
 })
@@ -38,7 +30,17 @@ export class HarFlex {
   readonly inline = input(false, { transform: booleanAttribute });
 
   // variables
-  protected readonly ToLength = STYLE.ToLength;
+  protected readonly _style = computed(() =>
+    STYLE.Compact({
+      flex: this.flex(),
+      "flex-grow": this.flexGrow(),
+      "flex-shrink": this.flexShrink(),
+      "flex-basis": STYLE.ToLength(this.flexBasis()),
+      gap: STYLE.ToGap(this.gap(), this.rowGap(), this.columnGap()),
+      width: STYLE.ToLength(this.width()),
+      height: STYLE.ToLength(this.height()),
+    }),
+  );
   protected readonly _flexClassName = computed(() =>
     [
       "har-flex",

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from "@angular/core";
 import { isCount } from "./isCount";
+import STYLE from "../../../../libs/infrastructure/shared/STYLE";
 
 export type GridSpan = number | "full" | (string & {});
 
@@ -8,10 +9,7 @@ export type GridSpan = number | "full" | (string & {});
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     "[class]": "_itemClassName()",
-    "[style.--har-col-span]": "isCount(colSpan()) ? colSpan() : null",
-    "[style.grid-column]": "isCount(colSpan()) || colSpan() === 'full' ? null : colSpan()",
-    "[style.--har-row-span]": "isCount(rowSpan()) ? rowSpan() : null",
-    "[style.grid-row]": "isCount(rowSpan()) || rowSpan() === 'full' ? null : rowSpan()",
+    "[style]": "_style()",
   },
   template: `<ng-content />`,
 })
@@ -22,7 +20,12 @@ export class HarGridItem {
   readonly rowSpan = input<GridSpan>();
 
   // variables
-  protected readonly isCount = isCount;
+  protected readonly _style = computed(() =>
+    STYLE.Compact({
+      [isCount(this.colSpan()) ? "--har-col-span" : "grid-column"]: this.colSpan() === "full" ? undefined : this.colSpan(),
+      [isCount(this.rowSpan()) ? "--har-row-span" : "grid-row"]: this.rowSpan() === "full" ? undefined : this.rowSpan(),
+    }),
+  );
   protected readonly _itemClassName = computed(() =>
     [
       "har-grid-item",
