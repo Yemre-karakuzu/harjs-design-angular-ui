@@ -203,7 +203,7 @@ export class App {
   protected readonly tree = [{ id: "g", title: "Group", subitems: [{ id: "1", title: "One" }] }];
   protected readonly day = new Date(2024, 4, 1);
   protected readonly events = [{ id: "1", title: "Event", start: new Date(2024, 4, 1, 9), end: new Date(2024, 4, 1, 10) }];
-  protected readonly nodes = signal<NodeData[]>([{ id: 1, position: { x: 40, y: 40 } }, { id: 2, position: { x: 240, y: 120 } }]);
+  protected readonly nodes = signal<NodeData[]>([{ id: 1, position: { x: 40, y: 40 }, data: "One" }, { id: 2, position: { x: 240, y: 120 }, data: "Two" }]);
   protected readonly edges = signal<EdgeData[]>([]);
   protected readonly board = [{ key: "todo", title: "Todo", items: [{ id: "1", title: "Card" }], columnProperties: { limit: 3 } }];
   protected readonly tasks = signal<GanttTask[]>([{ id: 1, name: "Task", start: "2024-05-01", end: "2024-05-04", progress: 40 }]);

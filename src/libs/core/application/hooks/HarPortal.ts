@@ -39,7 +39,10 @@ export class HarPortal {
       view.rootNodes.forEach((node: Node) => this._document.body.appendChild(node));
 
       onCleanup(() => {
+        // Üst bileşen kaldırılırken Angular yalnız kendi yerindeki elemanları siler; body'dekiler elle kaldırılır
+        const nodes = view.rootNodes as ChildNode[];
         if (!view.destroyed) view.destroy();
+        nodes.forEach((node) => node.remove());
       });
     });
   }
