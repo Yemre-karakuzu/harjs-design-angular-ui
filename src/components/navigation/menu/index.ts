@@ -40,7 +40,7 @@ const getVisibleButtons = (nav: HTMLElement) =>
   template: `
     <ng-template #symbol let-item>
       <span class="icon"
-        >@if (CONTENT.IconName(item.icon); as name) {<svg [harIcon]="name"></svg>} @else if (
+        >@if (CONTENT.IconName(item.icon); as name) {<svg [harIcon]="name" [size]="16" fill="currentColor"></svg>} @else if (
           CONTENT.IsEmpty(item.icon)
         ) {<span class="no-icon"></span>} @else {<ng-container [ngTemplateOutlet]="CONTENT.Template(item.icon)" />{{
           CONTENT.Text(item.icon)

@@ -131,7 +131,7 @@ const DRAG_THRESHOLD = 5;
         <span class="icon">
           <ng-container [ngTemplateOutlet]="CONTENT.Template(element)" />
           @if (CONTENT.IconName(element); as name) {
-            <svg [harIcon]="name"></svg>
+            <svg [harIcon]="name" [size]="16"></svg>
           } @else {
             {{ CONTENT.Text(element) }}
           }

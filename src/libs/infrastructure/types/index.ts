@@ -11,6 +11,45 @@ export type HarContent = string | number | TemplateRef<unknown> | null | undefin
 /** İkon alanları: hazır ikonun adı ya da özel bir `<ng-template>`. */
 export type HarIconContent = Icons | TemplateRef<unknown>;
 
+export type {
+  ISliderConfig,
+  ISliderMark,
+  ISliderTexts,
+  ISliderThumb,
+  SliderCollision,
+  SliderOrientation,
+  SliderOrigin,
+  SliderSize,
+  SliderThumbAlignment,
+} from "../../../components/form/slider/IProps";
+
+export type { IRatingConfig, IRatingTexts, RatingHighlight, RatingSize } from "../../../components/form/rating/IProps";
+
+export type {
+  IToggleTipConfig,
+  IToggleTipTexts,
+  ToggleTipDirection,
+  ToggleTipSize,
+} from "../../../components/feedback/toggle-tip/IProps";
+
+export type {
+  ITimelineConfig,
+  ITimelineItemConfig,
+  ITimelineItemProps,
+  TimelineConnectorType,
+  TimelineSide,
+  TimelineSize,
+} from "../../../components/data-display/timeline/IProps";
+
+export type {
+  ISplitterConfig,
+  ISplitterHandle,
+  ISplitterPanelConfig,
+  ISplitterTexts,
+  SplitterOrientation,
+  SplitterSize,
+} from "../../../components/layout/splitter/IProps";
+
 // ============================================================================
 // 1. GLOBAL DESIGN SYSTEM TOKENS (Shared Types)
 // ============================================================================
