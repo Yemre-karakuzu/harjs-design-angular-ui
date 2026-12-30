@@ -1,5 +1,5 @@
 /* React'te div olan kökler Angular'da özel elemandır ve tarayıcıda inline başlar.
    :where özgüllüğü sıfır tutar; bileşenin kendi CSS'i display verirse o geçerli olur. */
-:where(har-alert, har-box, har-column, har-flex, har-grid, har-grid-item, har-loading, har-row) {
+:where(har-accordion, har-alert, har-box, har-column, har-divider, har-flex, har-grid, har-grid-item, har-loading, har-row) {
   display: block;
 }

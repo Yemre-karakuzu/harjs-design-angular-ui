@@ -36,6 +36,7 @@ const dependencies = ({ angular, typescript }, extra = {}) => ({
   "@angular/compiler": angular,
   "@angular/compiler-cli": angular,
   "@angular/core": angular,
+  "@angular/forms": angular,
   "@angular/platform-browser": angular,
   "@types/node": "^24.0.0",
   rxjs: "~7.8.0",

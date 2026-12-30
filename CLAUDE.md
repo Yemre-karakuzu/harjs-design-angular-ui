@@ -32,10 +32,10 @@ src/components/<kategori>/<bileşen>/
 src/assets/css/components/<kategori>/<bileşen>/   # React paketindekiyle aynı dosyalar
 src/libs/core/application/
   contexts/          # React provider'larının karşılığı olan servisler
-  hooks/             # injection context'te çağrılan fonksiyonlar ve HarPortal
+  hooks/             # injection context'te çağrılan fonksiyonlar, HarPortal ve HarControl
   locales/<bileşen>/ # I<Bileşen>Locale.ts, tr.ts, en.ts
 src/libs/infrastructure/
-  shared/            # Utils, CONTENT, OVERLAY, DATE, NUMBER, PHONE, SEARCH, Enums
+  shared/            # Utils, CONTENT, STYLE, UID, OVERLAY, DATE, NUMBER, PHONE, SEARCH, Enums
   types/             # ortak tipler ve prop arayüzleri
 ```
 
@@ -98,7 +98,7 @@ React bileşeninin kök elemanı Angular'da **host** elemandır. Fazladan sarmal
 | `children` | `<ng-content />` |
 | `ReactNode` prop | `HarContent`: metin ya da `<ng-template #ad>` referansı; `CONTENT.Template` + `CONTENT.Text` ile çizilir |
 | `icon={{ element: <Icon icon="Add" /> }}` | `[icon]="{ element: 'Add' }"` ya da `ng-template` referansı |
-| `value` + `onChange` | `model()` ile `[(value)]`; form bileşenlerinde ayrıca `ControlValueAccessor` |
+| `value` + `onChange` | `model()` ile `[(value)]`; form bileşenleri `HarControl`'den türer, `ngModel` ve `formControl` ile de çalışır |
 | `open: { get, set }` | `[(open)]` |
 | `onXyz` | `xyz = output()` |
 | `useState` / `useMemo` | `signal` / `computed` |
