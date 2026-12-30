@@ -15,6 +15,23 @@ export { HAR_CHECKBOX, HarCheckbox, HarCheckboxCard, HarCheckboxGroup } from "./
 export { HAR_RADIO, HarRadio, HarRadioCard, HarRadioGroup } from "./components/form/radio";
 export { HarSearchField } from "./components/form/search-field";
 export { HarSlider } from "./components/form/slider";
+export {
+  HAR_INPUT,
+  HarInput,
+  HarInputAddonAfter,
+  HarInputAddonBefore,
+  HarInputDecimal,
+  HarInputFormattedDecimal,
+  HarInputIcon,
+  HarInputPhone,
+  HarInputPin,
+  HarInputTags,
+  HarInputTextarea,
+} from "./components/form/input";
+export { HarSelect } from "./components/form/select";
+export { HarDatePicker } from "./components/form/date-picker";
+export { HarUpload } from "./components/form/upload";
+export { HarTextEditor } from "./components/form/text-editor";
 export { HarSwitch } from "./components/form/switch";
 
 // Data Display
@@ -79,6 +96,7 @@ export { HAR_SPLITTER, HarSplitter, HarSplitterPanel, useSplitter } from "./comp
 // Navigation
 export { HarBreadcrumb } from "./components/navigation/breadcrumb";
 export { HarMenu } from "./components/navigation/menu";
+export { HarPagination } from "./components/navigation/pagination";
 export { HarSteps } from "./components/navigation/steps";
 export { HAR_WIZARD, HarWizard, HarWizardDrawer } from "./components/navigation/wizard";
 
