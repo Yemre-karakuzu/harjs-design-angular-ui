@@ -27,6 +27,17 @@ export { HarNotification } from "./components/feedback/notification";
 export { HarPopupConfirm } from "./components/feedback/popup-confirm";
 export { HarSpinner } from "./components/feedback/spinner";
 
+// Layout
+export {
+  HAR_GRID_SYSTEM,
+  HarBox,
+  HarColumn,
+  HarFlex,
+  HarGrid,
+  HarGridItem,
+  HarRow,
+} from "./components/layout/grid-system";
+
 // Icons
 export { HarIcon } from "./components/icons";
 

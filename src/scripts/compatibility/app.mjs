@@ -3,6 +3,7 @@ export const component = `
 import { Component, inject, signal } from "@angular/core";
 import {
   HAR_BUTTON,
+  HAR_GRID_SYSTEM,
   HAR_TYPOGRAPHY,
   HarAlert,
   HarConfirmService,
@@ -18,7 +19,7 @@ import {
 @Component({
   selector: "app-root",
   imports: [
-    HAR_BUTTON, HAR_TYPOGRAPHY, HarAlert, HarIcon, HarLoading, HarNotification, HarPopupConfirm, HarSpinner,
+    HAR_BUTTON, HAR_GRID_SYSTEM, HAR_TYPOGRAPHY, HarAlert, HarIcon, HarLoading, HarNotification, HarPopupConfirm, HarSpinner,
   ],
   template: \`
     <ng-template #custom><svg harIcon="Trash" [size]="20" /></ng-template>
@@ -36,6 +37,9 @@ import {
     <har-loading />
     <har-notification title="Title" [trigger]="shown()" />
     <har-popup-confirm title="Title" message="Message" status="delete" [isOpen]="shown()" (confirm)="shown.set(false)" />
+
+    <har-row><har-column [size]="{ md: 6 }"><har-flex flexWrap="wrap" [gap]="8"><har-box>Box</har-box></har-flex></har-column></har-row>
+    <har-grid [columns]="2" gap="var(--space-8)"><har-grid-item [colSpan]="2">Item</har-grid-item></har-grid>
 
     <h2 harTitle upperCase>Title</h2>
     <p harParagraph color="gray-500" align="center">Paragraph</p>
