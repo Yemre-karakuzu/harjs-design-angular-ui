@@ -38,13 +38,19 @@ export { HarSwitch } from "./components/form/switch";
 export { HarAccordion } from "./components/data-display/accordion";
 export { HAR_AVATAR, HarAvatar, HarAvatarGroup } from "./components/data-display/avatar";
 export { HAR_BADGE, HarBadge, HarBadgeRibbon } from "./components/data-display/badge";
+export { HarCalendar } from "./components/data-display/calendar";
 export { HarCard } from "./components/data-display/card";
 export { HarChip } from "./components/data-display/chip";
+export { HarDnD } from "./components/data-display/dnd";
+export { HarDiagram } from "./components/data-display/diagram";
 export { HarDivider } from "./components/data-display/divider";
 export { HarEmptyState } from "./components/data-display/empty-state";
+export { HarKanbanBoard } from "./components/data-display/kanban-board";
 export { HarPaper } from "./components/data-display/paper";
 export { HarTabs } from "./components/data-display/tabs";
 export { HarTour } from "./components/data-display/tour";
+export { HarTransferList } from "./components/data-display/transfer-list";
+export { HarTreeView } from "./components/data-display/tree-view";
 export { HAR_TIMELINE, HarTimeline, HarTimelineItem } from "./components/data-display/timeline";
 export {
   HAR_TYPOGRAPHY,
