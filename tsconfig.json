@@ -1,0 +1,42 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["DOM", "DOM.Iterable", "ES2023"],
+    "useDefineForClassFields": false,
+    "experimentalDecorators": true,
+
+    /* Modules */
+    "module": "ES2022",
+    "rootDir": "./src",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+
+    /* Emit */
+    "declaration": true,
+    "outDir": "./dist",
+    "importHelpers": true,
+
+    /* Interop Constraints */
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+
+    /* Type Checking */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+
+    /* Completeness */
+    "skipLibCheck": true
+  },
+  "angularCompilerOptions": {
+    // Yayınlanan kod tüketici uygulamanın Angular sürümüyle tamamlanır (partial Ivy)
+    "compilationMode": "partial",
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  },
+  "include": ["src/**/*.ts", "global.d.ts"],
+  "exclude": ["node_modules", "dist", "src/**/*.test.ts"]
+}

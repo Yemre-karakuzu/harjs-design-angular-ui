@@ -1,0 +1,83 @@
+{
+  "name": "@harjs/angular-ui",
+  "version": "0.1.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "description": "(Angular) is a ui library.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./hooks": {
+      "types": "./dist/libs/core/application/hooks/index.d.ts",
+      "import": "./dist/libs/core/application/hooks/index.js"
+    },
+    "./types": {
+      "types": "./dist/libs/infrastructure/types/index.d.ts",
+      "import": "./dist/libs/infrastructure/types/index.js"
+    },
+    "./utils": {
+      "types": "./dist/libs/infrastructure/shared/index.d.ts",
+      "import": "./dist/libs/infrastructure/shared/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist/"
+  ],
+  "homepage": "https://harjs.design",
+  "bugs": {
+    "url": "https://github.com/kaancetin-f/harjs-design-angular-ui/issues"
+  },
+  "scripts": {
+    "build": "npm run clean && ngc -p tsconfig.json && cp -r ./src/assets dist/ && node src/scripts/prepare-package.mjs",
+    "no-css-build": "npm run clean && ngc -p tsconfig.json && cp -r ./src/assets dist/ && node src/scripts/prepare-package.mjs",
+    "clean": "rm -rf dist/",
+    "tokens": "node src/scripts/tokens/generate.mjs",
+    "lint:css": "node src/scripts/lint-css.mjs",
+    "test": "node --experimental-strip-types --test \"src/**/*.test.ts\"",
+    "test:compat": "node src/scripts/compatibility/verify.mjs",
+    "typecheck": "ngc -p tsconfig.json --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kaancetin-f/harjs-design-angular-ui.git"
+  },
+  "keywords": [
+    "angular",
+    "ui",
+    "design"
+  ],
+  "author": "Yunus Emre KARAKUZU, Kaan ÇETİN",
+  "license": "MIT",
+  "peerDependencies": {
+    "@angular/common": ">=21.0.0",
+    "@angular/core": ">=21.0.0",
+    "@angular/platform-browser": ">=21.0.0"
+  },
+  "devDependencies": {
+    "@angular/common": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
+    "@angular/compiler-cli": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@angular/platform-browser": "^21.2.0",
+    "@types/node": "^24.0.0",
+    "prettier": "^3.9.6",
+    "rxjs": "^7.8.2",
+    "typescript": "~5.9.3"
+  },
+  "typings": "./dist/index.d.ts",
+  "dependencies": {
+    "tslib": "^2.8.1"
+  }
+}
