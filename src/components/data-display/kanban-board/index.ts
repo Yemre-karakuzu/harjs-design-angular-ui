@@ -327,7 +327,8 @@ export class HarKanbanBoard<T extends object, C = unknown> {
     const filters: KanbanBoardQuery = {};
 
     Object.entries(this.dateFilters()).forEach(([name, range]) => {
-      if (range.from || range.to) filters[String(this._filterKeyMap[name] ?? name)] = { from: range.from, to: range.to };
+      if (range.from || range.to)
+        filters[String(this._filterKeyMap[name] ?? name)] = { from: range.from, to: range.to };
     });
     Object.entries(this.selectedFilters()).forEach(([name, values]) => {
       if (values.size > 0) filters[String(this._filterKeyMap[name] ?? name)] = [...values];
@@ -474,11 +475,13 @@ export class HarKanbanBoard<T extends object, C = unknown> {
     const item = fromBoard.items.find((entry) => trackBy(entry) === id) ?? draggedItem;
     const index = hover?.columnKey === toColumn ? Math.min(hover.index, toBoard.items.length) : toBoard.items.length;
 
-    this.boards.set(this.boards().map((board) => {
-      if (board === fromBoard) return { ...board, items: board.items.filter((entry) => trackBy(entry) !== id) };
-      if (board === toBoard) return { ...board, items: board.items.toSpliced(index, 0, item) };
-      return board;
-    }));
+    this.boards.set(
+      this.boards().map((board) => {
+        if (board === fromBoard) return { ...board, items: board.items.filter((entry) => trackBy(entry) !== id) };
+        if (board === toBoard) return { ...board, items: board.items.toSpliced(index, 0, item) };
+        return board;
+      }),
+    );
     this.itemMove.emit({ item, columnKey: toBoard.key, columnProperties: toBoard.columnProperties, index });
     this.announcement.set(this.t("KanbanBoard.Announce.MovedTo").replace("{column}", toBoard.title));
   };
@@ -488,7 +491,12 @@ export class HarKanbanBoard<T extends object, C = unknown> {
     if (!moved) return;
 
     this.boards.set(this.boards().map((board) => (board.key === column.key ? { ...board, items } : board)));
-    this.itemMove.emit({ item: moved.item, columnKey: column.key, columnProperties: column.columnProperties, index: moved.index });
+    this.itemMove.emit({
+      item: moved.item,
+      columnKey: column.key,
+      columnProperties: column.columnProperties,
+      index: moved.index,
+    });
     this.announcement.set(this.t("KanbanBoard.Announce.Reordered").replace("{column}", column.title));
   };
 

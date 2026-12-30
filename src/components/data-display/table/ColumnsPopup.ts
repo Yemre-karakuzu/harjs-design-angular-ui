@@ -29,9 +29,9 @@ import type ITableLocale from "../../../libs/core/application/locales/table/ITab
     >
       <div class="header">
         <strong>{{ t()("Table.Columns.Title.Text") }}</strong>
-        <button type="button" class="show-all" (click)="visibilityChange.emit(selectAll(visibility()))">{{
-          t()("Table.Columns.ShowAll.Text")
-        }}</button>
+        <button type="button" class="show-all" (click)="visibilityChange.emit(selectAll(visibility()))">
+          {{ t()("Table.Columns.ShowAll.Text") }}
+        </button>
       </div>
 
       <div class="body">
@@ -72,9 +72,9 @@ import type ITableLocale from "../../../libs/core/application/locales/table/ITab
 
       @if (pdfExportEnabled()) {
         <div class="footer">
-          <button harButton variant="surface" color="red" size="xs" (click)="pdfChange.emit(selectAll(pdf()))">{{
-            t()("Table.Columns.Pdf.SelectAll.Text")
-          }}</button>
+          <button harButton variant="surface" color="red" size="xs" (click)="pdfChange.emit(selectAll(pdf()))">
+            {{ t()("Table.Columns.Pdf.SelectAll.Text") }}
+          </button>
         </div>
       }
     </div>
@@ -126,14 +126,19 @@ export class HarTableColumnsPopup<T extends object> {
   protected readonly itemKey = (column: TableColumnProps<T>, index: number) => GetColumnId(column, index);
 
   private collectIds(isOn: (column: TableColumnProps<T>, id: string) => boolean) {
-    return new Set(this.columns().flatMap((column, index) => {
-      const id = GetColumnId(column, index);
-      return isOn(column, id) ? [id] : [];
-    }));
+    return new Set(
+      this.columns().flatMap((column, index) => {
+        const id = GetColumnId(column, index);
+        return isOn(column, id) ? [id] : [];
+      }),
+    );
   }
 
   protected selectAll(state: Record<string, boolean>) {
-    return { ...state, ...Object.fromEntries(this.columns().map((column, index) => [GetColumnId(column, index), true])) };
+    return {
+      ...state,
+      ...Object.fromEntries(this.columns().map((column, index) => [GetColumnId(column, index), true])),
+    };
   }
 
   protected patch(state: Record<string, boolean>, id: string, value: boolean) {

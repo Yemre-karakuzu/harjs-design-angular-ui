@@ -77,6 +77,7 @@ export { HarToggleTip } from "./components/feedback/toggle-tip";
 export { HarTooltip } from "./components/feedback/tooltip";
 
 // Charts
+export { HarGantt } from "./components/charts/gantt";
 export { HarPie } from "./components/charts/pie";
 
 // Layout

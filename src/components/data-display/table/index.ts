@@ -492,11 +492,11 @@ export class HarTable<T extends object> {
   protected readonly hasHeader = computed(() =>
     Boolean(
       this.title() ||
-        this.description() ||
-        this.hasExtra() ||
-        this.actions() ||
-        this.settings().globalSearch ||
-        this.settings().isSearchable,
+      this.description() ||
+      this.hasExtra() ||
+      this.actions() ||
+      this.settings().globalSearch ||
+      this.settings().isSearchable,
     ),
   );
   protected readonly globalPlaceholder = computed(() => {
@@ -690,9 +690,7 @@ export class HarTable<T extends object> {
   /** Denetlenecek satırları `useValidation` için anahtarlarıyla verir. */
   private notifyValidation() {
     const items = this.hasSelection() ? this.selectedRows() : this.data();
-    this.settings().validation?.getChangeData?.(
-      items.map((item) => ({ ...item, trackByValue: this.getRowKey(item) })),
-    );
+    this.settings().validation?.getChangeData?.(items.map((item) => ({ ...item, trackByValue: this.getRowKey(item) })));
   }
 
   /** Üst bileşenin yeni değeri tabloya ulaşsın diye bir sonraki çizim beklenir. */
