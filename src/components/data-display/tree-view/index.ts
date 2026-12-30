@@ -161,7 +161,10 @@ export class HarTreeView<
   readonly border = input<IProps<T>["border"]>({ radius: "6" });
   readonly size = input<IProps<T>["size"]>("md");
   readonly expanded = input<IProps<T>["expanded"]>();
-  readonly defaultExpanded = input<IProps<T>["defaultExpanded"]>(false);
+  readonly defaultExpanded = input<IProps<T>["defaultExpanded"], IProps<T>["defaultExpanded"] | "">(false, {
+    // Şablondaki yalın `defaultExpanded` yazımı boş metin olarak gelir
+    transform: (value) => (value === "" ? true : value),
+  });
   readonly itemLazy = input<IProps<T>["itemLazy"]>();
   readonly loadItems = input<IProps<T>["loadItems"]>();
   readonly itemDisabled = input<IProps<T>["itemDisabled"]>();

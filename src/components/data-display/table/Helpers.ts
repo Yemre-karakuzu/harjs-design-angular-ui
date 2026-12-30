@@ -87,9 +87,14 @@ function ExtractKey<T>(key: unknown): keyof T | null {
   return null;
 }
 
-/** Sütun yöneticisinde ve kayıtlarda kullanılan sabit kimlik. */
+/** Sütun yöneticisinde ve kayıtlarda kullanılan sabit kimlik; aynı nesnenin iki alanı karışmasın diye iç alan da eklenir. */
 function GetColumnId<T>(column: Pick<TableColumnProps<T>, "key" | "title">, index: number): string {
-  return String(ExtractKey<T>(column.key) ?? column.title ?? index);
+  const field = ExtractKey<T>(column.key);
+  if (field !== null && typeof column.key === "object" && column.key !== null && "nestedKey" in column.key) {
+    return `${String(field)}.${String(column.key.nestedKey)}`;
+  }
+
+  return String(field ?? column.title ?? index);
 }
 
 /** Consecutive visible columns sharing `group.title` collapse into one colSpan segment. */

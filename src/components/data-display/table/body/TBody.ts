@@ -17,7 +17,7 @@ import { HarIcon } from "../../../icons";
 import { HarTableEditable } from "./Editable";
 import { BuildTableLines, GetSubitems } from "./lines";
 import type { TableLine } from "./lines";
-import { ExtractKey, GetColumnValue, GetTreeLineLeft, GetTreePaddingLeft } from "../Helpers";
+import { GetColumnId, GetColumnValue, GetTreeLineLeft, GetTreePaddingLeft } from "../Helpers";
 import useTableDnd from "../dnd/useTableDnd";
 import { IsInteractiveRowTarget, IsRowPointerDrag } from "../rowClick";
 import CONTENT from "../../../../libs/infrastructure/shared/CONTENT";
@@ -258,7 +258,7 @@ export class HarTableBody<T extends object> {
         {
           column,
           index,
-          key: String(ExtractKey<T>(column.key) ?? ""),
+          key: GetColumnId(column, index),
           sticky,
           isIndented: column === indented,
           className: [
