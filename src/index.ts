@@ -49,6 +49,7 @@ export { HarKanbanBoard } from "./components/data-display/kanban-board";
 export { HarPaper } from "./components/data-display/paper";
 export { HarTabs } from "./components/data-display/tabs";
 export { HarTour } from "./components/data-display/tour";
+export { HarTable } from "./components/data-display/table";
 export { HarTransferList } from "./components/data-display/transfer-list";
 export { HarTreeView } from "./components/data-display/tree-view";
 export { HAR_TIMELINE, HarTimeline, HarTimelineItem } from "./components/data-display/timeline";

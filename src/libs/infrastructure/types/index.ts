@@ -46,6 +46,18 @@ export type {
   KanbanBoardQuery,
 } from "../../../components/data-display/kanban-board/IProps";
 export type {
+  Actions as TableActions,
+  Config as TableConfig,
+  FilterValue,
+  ITableRowClick,
+  ITableRowEdit,
+  ITableSearch,
+  ITableSort,
+  SearchedParam,
+  Sort,
+  TableCells,
+} from "../../../components/data-display/table/IProps";
+export type {
   ITransferListConfig,
   ITransferListPanel,
   ITransferListRenderInfo,
