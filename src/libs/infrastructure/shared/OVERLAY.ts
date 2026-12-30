@@ -32,6 +32,16 @@ class OVERLAY {
   public GetFocusable = (root: HTMLElement | null): HTMLElement[] =>
     root ? [...root.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((node) => node.getClientRects().length > 0) : [];
 
+  /**
+   * ARIA niteliklerinin yazılacağı tetikleyici: sarmalayıcının tek çocuğu. Özel elemanlarda (`har-switch` gibi)
+   * odak içerideki alana gittiği için o alan döner.
+   */
+  public GetTrigger = (root: Element | null): Element | null => {
+    if (root?.children.length !== 1) return null;
+    const child = root.children[0] as HTMLElement;
+    return child.localName.startsWith("har-") ? (this.GetFocusable(child)[0] ?? child) : child;
+  };
+
   /** Tab ile odağın kökün dışına çıkmasını önler; son elemandan ilkine, ilkinden sonuncuya döner. */
   public TrapTab = (event: KeyboardEvent, root: HTMLElement | null): void => {
     if (!root) return;

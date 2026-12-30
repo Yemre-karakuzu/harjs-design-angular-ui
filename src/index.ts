@@ -26,6 +26,8 @@ export { HarChip } from "./components/data-display/chip";
 export { HarDivider } from "./components/data-display/divider";
 export { HarEmptyState } from "./components/data-display/empty-state";
 export { HarPaper } from "./components/data-display/paper";
+export { HarTabs } from "./components/data-display/tabs";
+export { HarTour } from "./components/data-display/tour";
 export { HAR_TIMELINE, HarTimeline, HarTimelineItem } from "./components/data-display/timeline";
 export {
   HAR_TYPOGRAPHY,
@@ -44,6 +46,10 @@ export { HarPopupConfirm } from "./components/feedback/popup-confirm";
 export { HarProgress } from "./components/feedback/progress";
 export { HarSkeleton } from "./components/feedback/skeleton";
 export { HarSpinner } from "./components/feedback/spinner";
+export { HarDrawer } from "./components/feedback/drawer";
+export { HarModal } from "./components/feedback/modal";
+export { HarPopover } from "./components/feedback/popover";
+export { HarToggleTip } from "./components/feedback/toggle-tip";
 export { HarTooltip } from "./components/feedback/tooltip";
 
 // Charts
@@ -59,6 +65,22 @@ export {
   HarGridItem,
   HarRow,
 } from "./components/layout/grid-system";
+export {
+  HAR_LAYOUT,
+  HarLayout,
+  HarLayoutContent,
+  HarLayoutFooter,
+  HarLayoutHeader,
+  HarLayoutSection,
+  HarLayoutSider,
+} from "./components/layout/layout";
+export { HAR_SPLITTER, HarSplitter, HarSplitterPanel, useSplitter } from "./components/layout/splitter";
+
+// Navigation
+export { HarBreadcrumb } from "./components/navigation/breadcrumb";
+export { HarMenu } from "./components/navigation/menu";
+export { HarSteps } from "./components/navigation/steps";
+export { HAR_WIZARD, HarWizard, HarWizardDrawer } from "./components/navigation/wizard";
 
 // Icons
 export { HarIcon } from "./components/icons";
