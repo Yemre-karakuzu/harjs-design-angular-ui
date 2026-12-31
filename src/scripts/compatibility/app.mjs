@@ -18,14 +18,19 @@ import {
   HarAccordion,
   HarAlert,
   HarBreadcrumb,
+  HarCalendar,
   HarCard,
   HarChip,
   HarConfirmService,
   HarDatePicker,
+  HarDiagram,
   HarDivider,
+  HarDnD,
   HarDrawer,
   HarEmptyState,
+  HarGantt,
   HarIcon,
+  HarKanbanBoard,
   HarLoading,
   HarLoadingService,
   HarMenu,
@@ -47,14 +52,17 @@ import {
   HarSpinner,
   HarSteps,
   HarSwitch,
+  HarTable,
   HarTabs,
   HarTextEditor,
   HarToggleTip,
   HarTooltip,
   HarTour,
+  HarTransferList,
+  HarTreeView,
   HarUpload,
 } from "@harjs/angular-ui";
-import type { DateRangeValue, NavigationMenuProps, Option } from "@harjs/angular-ui/types";
+import type { DateRangeValue, EdgeData, GanttTask, NavigationMenuProps, NodeData, Option, TableColumnProps } from "@harjs/angular-ui/types";
 
 @Component({
   selector: "app-root",
@@ -65,6 +73,7 @@ import type { DateRangeValue, NavigationMenuProps, Option } from "@harjs/angular
     HarSlider, HarSpinner, HarSwitch, HarTooltip, HAR_LAYOUT, HAR_SPLITTER, HAR_WIZARD, HarBreadcrumb, HarDrawer,
     HarMenu, HarModal, HarPopover, HarSteps, HarTabs, HarToggleTip, HarTour,
     HAR_INPUT, HarDatePicker, HarPagination, HarSelect, HarTextEditor, HarUpload,
+    HarCalendar, HarDiagram, HarDnD, HarGantt, HarKanbanBoard, HarTable, HarTransferList, HarTreeView,
   ],
   template: \`
     <ng-template #custom><svg harIcon="Trash" [size]="20" /></ng-template>
@@ -150,6 +159,18 @@ import type { DateRangeValue, NavigationMenuProps, Option } from "@harjs/angular
     <har-date-picker placeholder="Date" [(value)]="date" min="2024-01-01" /><har-date-picker multiple direction="row" [(value)]="range" [config]="{ isClock: true }" />
     <har-upload text="Upload" [(files)]="files" [allowedTypes]="['image/png']" [maxSize]="2" multiple (selectionChange)="save()" /><har-upload text="Drop" type="dropzone" />
     <har-text-editor placeholder="Message" [(value)]="html" [dynamicList]="{ render: { display: 'text', items: countries } }" (tagged)="save()" [toolbar]="['bold', 'divider', 'link']" [config]="{ counter: { max: 200 } }" />
+
+    <har-dnd [(data)]="rows" [itemKey]="rowKey" [renderItem]="row" />
+    <ng-template #row let-item let-index="index">{{ index }} {{ item.title }}</ng-template>
+    <har-transfer-list [data]="rows()" [itemKey]="rowKey" [renderItem]="row" [(value)]="keys" (transfer)="save()" />
+    <har-tree-view multiple [data]="tree" [itemKey]="rowKey" [renderItem]="row" [(value)]="keys" [(expanded)]="keys" [config]="{ checkbox: true, search: true }" />
+    <har-calendar trackedBy="title" [data]="events" [renderItem]="row" [currentDate]="day" view="Month" (eventClick)="save()" />
+    <har-diagram [(nodes)]="nodes" [(edges)]="edges" [renderNode]="node" (nodeClick)="save()" /><ng-template #node let-node>{{ node.id }}</ng-template>
+    <har-kanban-board [trackBy]="rowKey" [columns]="board" [renderItem]="row" (itemMove)="save()" (lazyLoad)="page.set($event.currentPage)" />
+    <har-table title="Table" description="Rows" [trackBy]="rowKey" [data]="rows()" [columns]="columns" [cells]="{ title: cell }" [subrow]="row" [extra]="custom" [(selections)]="picked" reorderable rowClickable [pagination]="{ totalRecords: 2, perPage: 1 }"
+      [actions]="{ create: { onClick: noop }, export: { onClick: noop } }" [config]="{ isSearchable: true, isProperties: true, globalSearch: true, subrow: { button: true } }" (rowClick)="save()" (rowEdit)="save()" (reorder)="rows.set($event)" />
+    <ng-template #cell let-item let-value="value"><strong>{{ value }} {{ item.id }}</strong></ng-template>
+    <har-gantt title="Gantt" [(data)]="tasks" zoom="week" showCriticalPath [renderTooltip]="tip" (taskClick)="save()" /><ng-template #tip let-task>{{ task.name }}</ng-template>
   \`,
 })
 export class App {
@@ -175,6 +196,19 @@ export class App {
   protected readonly index = signal(0);
   protected readonly steps = [{ key: "one", title: "One" }, { key: "two", title: "Two" }];
   protected readonly menu: NavigationMenuProps[] = [{ key: "home", render: "Home", icon: "Check" }, { key: "group", type: "group", render: "Group", submenu: [{ key: "child", render: "Child" }] }, { key: "line", type: "divider" }];
+  protected readonly rows = signal([{ id: "1", title: "One", amount: 5, subitems: [{ id: "3" }] as object[] }, { id: "2", title: "Two", amount: 7 }]);
+  protected readonly picked = signal<{ id: string; title: string; amount: number }[]>([]);
+  protected readonly columns: TableColumnProps<{ id: string; title: string; amount: number }>[] = [{ key: "title", title: "Title", config: { sticky: "left" } }, { key: "amount", title: "Amount", editable: () => ({ type: "number" }) }];
+  protected readonly keys = signal<(string | number)[]>(["1"]);
+  protected readonly tree = [{ id: "g", title: "Group", subitems: [{ id: "1", title: "One" }] }];
+  protected readonly day = new Date(2024, 4, 1);
+  protected readonly events = [{ id: "1", title: "Event", start: new Date(2024, 4, 1, 9), end: new Date(2024, 4, 1, 10) }];
+  protected readonly nodes = signal<NodeData[]>([{ id: 1, position: { x: 40, y: 40 }, data: "One" }, { id: 2, position: { x: 240, y: 120 }, data: "Two" }]);
+  protected readonly edges = signal<EdgeData[]>([]);
+  protected readonly board = [{ key: "todo", title: "Todo", items: [{ id: "1", title: "Card" }], columnProperties: { limit: 3 } }];
+  protected readonly tasks = signal<GanttTask[]>([{ id: 1, name: "Task", start: "2024-05-01", end: "2024-05-04", progress: 40 }]);
+  protected readonly rowKey = (item: { id: string }) => item.id;
+  protected readonly noop = () => undefined;
   protected query = "";
   protected price = [20, 60];
   protected score = 3;

@@ -17,9 +17,11 @@
   har-row,
   har-select,
   har-date-picker,
+  har-dnd,
   har-steps,
   har-text-editor,
-  har-tooltip
+  har-tooltip,
+  har-transfer-list
 ) {
   display: block;
 }

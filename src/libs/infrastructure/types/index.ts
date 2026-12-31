@@ -11,6 +11,12 @@ export type HarContent = string | number | TemplateRef<unknown> | null | undefin
 /** İkon alanları: hazır ikonun adı ya da özel bir `<ng-template>`. */
 export type HarIconContent = Icons | TemplateRef<unknown>;
 
+/**
+ * React'teki `renderItem` benzeri prop'ların karşılığı: metin dönen fonksiyon ya da `<ng-template #ad let-item>` referansı.
+ * Şablona öğe `let-item`, ek bilgiler `let-group="group"` biçiminde gelir.
+ */
+export type HarRender<T, I extends object = object> = TemplateRef<unknown> | ((item: T, info: I) => HarContent);
+
 export type {
   ISliderConfig,
   ISliderMark,
@@ -29,6 +35,72 @@ export type { IPageChange } from "../../../components/navigation/pagination/IPro
 export type { DateRangeValue, IDatePickerConfig } from "../../../components/form/date-picker/IProps";
 export type { IUploadSelection } from "../../../components/form/upload/IProps";
 export type { ITextEditorList, TextEditorTool } from "../../../components/form/text-editor/IProps";
+
+export type { CalendarConfig, CalendarEvent, ICalendarEventClick } from "../../../components/data-display/calendar/IProps";
+export type { Config as DiagramConfig, IDiagramNodeClick } from "../../../components/data-display/diagram/IProps";
+export type { IDnDConfig } from "../../../components/data-display/dnd/IProps";
+export type {
+  Config as KanbanBoardConfig,
+  IKanbanBoardMove,
+  IKanbanBoardRequest,
+  KanbanBoardQuery,
+} from "../../../components/data-display/kanban-board/IProps";
+export type {
+  Actions as TableActions,
+  Config as TableConfig,
+  FilterValue,
+  ITableRowClick,
+  ITableRowEdit,
+  ITableSearch,
+  ITableSort,
+  SearchedParam,
+  Sort,
+  TableCells,
+} from "../../../components/data-display/table/IProps";
+export type {
+  DependencyPath as GanttDependencyPath,
+  FlatRow as GanttRow,
+  GanttColumn,
+  GanttConfig,
+  GanttDensity,
+  GanttDependency,
+  GanttDependencyType,
+  GanttFilterState,
+  GanttPagination,
+  GanttResource,
+  GanttSelectionChangePayload,
+  GanttSnapUnit,
+  GanttTaskChangePayload,
+  GanttTaskStatus,
+  GanttTaskType,
+  GanttTheme,
+  GanttViewMode,
+  GanttWorkingCalendar,
+  GanttZoomLevel,
+  IGanttContextMenu,
+  IGanttResourceChange,
+  IGanttTaskEvent,
+  Task as GanttTask,
+  TaskBarLayout as GanttTaskBar,
+} from "../../../components/charts/gantt/IProps";
+export type {
+  ITransferListConfig,
+  ITransferListPanel,
+  ITransferListRenderInfo,
+  ITransferListTransfer,
+  TransferListAction,
+  TransferListActionName,
+  TransferListKey,
+  TransferListSideOption,
+} from "../../../components/data-display/transfer-list/IProps";
+export type {
+  ITreeViewConfig,
+  ITreeViewRenderInfo,
+  ITreeViewSelection,
+  ITreeViewTexts,
+  TreeViewKey,
+  TreeViewSize,
+} from "../../../components/data-display/tree-view/IProps";
 
 export type { IRatingConfig, IRatingTexts, RatingHighlight, RatingSize } from "../../../components/form/rating/IProps";
 

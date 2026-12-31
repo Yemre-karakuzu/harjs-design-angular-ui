@@ -1,6 +1,6 @@
 import { TemplateRef } from "@angular/core";
 import { ICON_PATHS } from "../../../components/icons/paths";
-import type { HarContent, Icons } from "../types";
+import type { HarContent, HarRender, Icons } from "../types";
 
 /** React'in tek alanda kabul ettiği metin ya da eleman ayrımını Angular şablonları için yapar. */
 class CONTENT {
@@ -14,6 +14,13 @@ class CONTENT {
   /** İçerik hazır ikon adlarından biriyse onu döner; emoji gibi diğer metinler `Text` ile yazılır. */
   public IconName = (content: unknown): Icons | null =>
     typeof content === "string" && content in ICON_PATHS ? (content as Icons) : null;
+
+  /** Öğenin görünümünü verir: fonksiyonsa sonucu, `<ng-template>` ise kendisi. */
+  public Render = <T, I extends object>(render: HarRender<T, I> | undefined, item: T, info: I): HarContent =>
+    typeof render === "function" ? render(item, info) : render;
+
+  /** Öğe şablonunun değişkenleri: öğe `let-item`, diğerleri adıyla alınır. */
+  public Scope = <T, I extends object>(item: T, info: I): { $implicit: T } & I => ({ $implicit: item, ...info });
 
   /** Boş metin de "içerik yok" sayılır. */
   public IsEmpty = (content: HarContent): boolean => content === null || content === undefined || content === "";
