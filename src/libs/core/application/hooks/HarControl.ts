@@ -18,10 +18,17 @@ export abstract class HarControl<T> implements ControlValueAccessor {
   private readonly disabledByForm = signal(false);
 
   // variables
-  /** Kendi `disabled` değeri ya da formun kapattığı durum. */
-  protected readonly isDisabled = computed(() => this.disabled() || this.disabledByForm());
+  /** Kendi `disabled` değeri, formun ya da içinde bulunduğu grubun kapattığı durum. */
+  protected readonly isDisabled = computed(
+    () => this.disabled() || this.disabledByForm() || this.isDisabledByParent(),
+  );
 
   // methods
+  /** Bir grubun içindeki alan, grup kapalıyken de kapalı sayılır. */
+  protected isDisabledByParent(): boolean {
+    return false;
+  }
+
   abstract writeValue(value: T | null | undefined): void;
 
   registerOnChange(callback: (value: T) => void) {

@@ -6,7 +6,9 @@ import {
   HAR_AVATAR,
   HAR_BADGE,
   HAR_BUTTON,
+  HAR_CHECKBOX,
   HAR_GRID_SYSTEM,
+  HAR_RADIO,
   HAR_TIMELINE,
   HAR_TYPOGRAPHY,
   HarAccordion,
@@ -26,18 +28,22 @@ import {
   HarPopupConfirm,
   HarProgress,
   HarRating,
+  HarSearchField,
   HarSegmentedControl,
   HarSkeleton,
+  HarSlider,
   HarSpinner,
   HarSwitch,
+  HarTooltip,
 } from "@harjs/angular-ui";
 
 @Component({
   selector: "app-root",
   imports: [
-    FormsModule, ReactiveFormsModule, HAR_AVATAR, HAR_BADGE, HAR_BUTTON, HAR_GRID_SYSTEM, HAR_TIMELINE, HAR_TYPOGRAPHY,
+    FormsModule, ReactiveFormsModule, HAR_AVATAR, HAR_BADGE, HAR_BUTTON, HAR_CHECKBOX, HAR_GRID_SYSTEM, HAR_RADIO, HAR_TIMELINE, HAR_TYPOGRAPHY,
     HarAccordion, HarAlert, HarCard, HarChip, HarDivider, HarEmptyState, HarIcon, HarLoading, HarNotification, HarPaper,
-    HarPie, HarPopupConfirm, HarProgress, HarRating, HarSegmentedControl, HarSkeleton, HarSpinner, HarSwitch,
+    HarPie, HarPopupConfirm, HarProgress, HarRating, HarSearchField, HarSegmentedControl, HarSkeleton,
+    HarSlider, HarSpinner, HarSwitch, HarTooltip,
   ],
   template: \`
     <ng-template #custom><svg harIcon="Trash" [size]="20" /></ng-template>
@@ -81,6 +87,16 @@ import {
     <har-rating label="Score" [(ngModel)]="score" name="score" [config]="{ half: true, icon: 'Heart-Fill' }" />
     <har-segmented-control aria-label="Period" [options]="[{ value: 'day', label: 'Day' }, { value: 'week', icon: 'Clock' }]" [formControl]="period" />
     <har-switch label="Active" [(checked)]="active" [icon]="{ checked: 'Check' }" /><har-switch [formControl]="accepted" required />
+
+    <har-tooltip text="Tooltip" direction="right"><button harButton>Hover</button></har-tooltip><har-tooltip [text]="['One', 'Two']" open>Text</har-tooltip>
+    <har-checkbox-group title="Features" color="blue" [columns]="2" [validation]="{ text: 'Required' }">
+      <har-checkbox label="One" [(checked)]="active" indeterminate /><har-checkbox-card title="Two" [icon]="custom" [formControl]="accepted" />
+    </har-checkbox-group>
+    <har-radio-group title="Plan" orientation="horizontal" [formControl]="period"><har-radio label="Day" value="day" /><har-radio-card title="Week" value="week" icon="Clock" /></har-radio-group>
+    <har-radio label="Single" value="day" [(selected)]="single" />
+    <har-search-field placeholder="Search" [shortcut]="['Ctrl', 'K']" [(ngModel)]="query" name="query" (clear)="save()" />
+    <har-slider label="Volume" [(value)]="volume" (changeEnd)="volume.set($event)" [config]="{ showValue: true, marks: [0, { value: 50, label: 'Half' }] }" />
+    <har-slider multiple aria-label="Price" [(ngModel)]="price" name="price" [config]="{ thumb: { icon: 'Check', tooltip: true } }" />
   \`,
 })
 export class App {
@@ -90,6 +106,10 @@ export class App {
   protected readonly active = signal(false);
   protected readonly period = new FormControl("day");
   protected readonly accepted = new FormControl({ value: true, disabled: true });
+  protected readonly single = signal<string | number | boolean | null | undefined>("day");
+  protected readonly volume = signal(40);
+  protected query = "";
+  protected price = [20, 60];
   protected score = 3;
   private readonly notification = inject(HarNotificationService);
   private readonly confirm = inject(HarConfirmService);
