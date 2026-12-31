@@ -8,6 +8,7 @@ import {
   HAR_BUTTON,
   HAR_CHECKBOX,
   HAR_GRID_SYSTEM,
+  HAR_INPUT,
   HAR_LAYOUT,
   HAR_RADIO,
   HAR_SPLITTER,
@@ -20,6 +21,7 @@ import {
   HarCard,
   HarChip,
   HarConfirmService,
+  HarDatePicker,
   HarDivider,
   HarDrawer,
   HarEmptyState,
@@ -30,6 +32,7 @@ import {
   HarModal,
   HarNotification,
   HarNotificationService,
+  HarPagination,
   HarPaper,
   HarPie,
   HarPopover,
@@ -38,17 +41,20 @@ import {
   HarRating,
   HarSearchField,
   HarSegmentedControl,
+  HarSelect,
   HarSkeleton,
   HarSlider,
   HarSpinner,
   HarSteps,
   HarSwitch,
   HarTabs,
+  HarTextEditor,
   HarToggleTip,
   HarTooltip,
   HarTour,
+  HarUpload,
 } from "@harjs/angular-ui";
-import type { NavigationMenuProps } from "@harjs/angular-ui/types";
+import type { DateRangeValue, NavigationMenuProps, Option } from "@harjs/angular-ui/types";
 
 @Component({
   selector: "app-root",
@@ -58,6 +64,7 @@ import type { NavigationMenuProps } from "@harjs/angular-ui/types";
     HarPie, HarPopupConfirm, HarProgress, HarRating, HarSearchField, HarSegmentedControl, HarSkeleton,
     HarSlider, HarSpinner, HarSwitch, HarTooltip, HAR_LAYOUT, HAR_SPLITTER, HAR_WIZARD, HarBreadcrumb, HarDrawer,
     HarMenu, HarModal, HarPopover, HarSteps, HarTabs, HarToggleTip, HarTour,
+    HAR_INPUT, HarDatePicker, HarPagination, HarSelect, HarTextEditor, HarUpload,
   ],
   template: \`
     <ng-template #custom><svg harIcon="Trash" [size]="20" /></ng-template>
@@ -132,9 +139,31 @@ import type { NavigationMenuProps } from "@harjs/angular-ui/types";
       <har-splitter-panel [config]="{ defaultSize: '240px', collapsible: true }" (collapse)="save()"><button harButton (click)="splitter.toggle(0)">Toggle</button></har-splitter-panel>
       <har-splitter-panel>Content</har-splitter-panel>
     </har-splitter>
+
+    <har-input label="Name" placeholder="Name" [(ngModel)]="query" name="name" [validation]="{ text: 'Required' }"><har-input-addon-before>https://</har-input-addon-before><har-input-icon position="end"><svg harIcon="Check"></svg></har-input-icon></har-input>
+    <har-input type="password" [value]="query" (valueChange)="query = $event" required /><har-input-textarea [(ngModel)]="query" name="area" />
+    <har-input-decimal [formControl]="amount" /><har-input-formatted-decimal [digits]="{ minimum: 2 }" [formControl]="amount" />
+    <har-input-phone [options]="countries" [(option)]="code" [(ngModel)]="query" name="phone" />
+    <har-input-pin [character]="4" [(ngModel)]="query" name="pin" /><har-input-tags [(value)]="open" (reject)="save()" />
+    <har-select placeholder="Country" [options]="countries" [(value)]="country" /><har-select multiple creatable [options]="countries" [formControl]="selected" />
+    <nav harPagination [totalRecords]="120" [(currentPage)]="page" [(perPage)]="perPage" (pageChange)="save()"></nav>
+    <har-date-picker placeholder="Date" [(value)]="date" min="2024-01-01" /><har-date-picker multiple direction="row" [(value)]="range" [config]="{ isClock: true }" />
+    <har-upload text="Upload" [(files)]="files" [allowedTypes]="['image/png']" [maxSize]="2" multiple (selectionChange)="save()" /><har-upload text="Drop" type="dropzone" />
+    <har-text-editor placeholder="Message" [(value)]="html" [dynamicList]="{ render: { display: 'text', items: countries } }" (tagged)="save()" [toolbar]="['bold', 'divider', 'link']" [config]="{ counter: { max: 200 } }" />
   \`,
 })
 export class App {
+  protected readonly amount = new FormControl("12.5");
+  protected readonly countries: Option[] = [{ value: "tr", text: "Türkiye" }, { value: "de", text: "Almanya" }];
+  protected readonly country = signal<Option | undefined>(undefined);
+  protected readonly code = signal<string | undefined>("+90");
+  protected readonly selected = new FormControl<Option[]>([]);
+  protected readonly page = signal(1);
+  protected readonly perPage = signal(10);
+  protected readonly date = signal<string | undefined>("2024-05-01");
+  protected readonly range = signal<DateRangeValue | undefined>(undefined);
+  protected readonly files = signal<File[]>([]);
+  protected readonly html = signal<string | undefined>("<p>Hello</p>");
   protected readonly source = '{ "a": 1 }';
   protected readonly shown = signal(true);
   protected readonly open = signal(["a"]);

@@ -47,6 +47,11 @@ export abstract class HarControl<T> implements ControlValueAccessor {
     this._onChange(value);
   }
 
+  /** Odağı sayfanın dışında (iframe) tutan bileşenler alanın dokunulduğunu kendileri bildirir. */
+  protected markTouched() {
+    this._onTouched();
+  }
+
   /** Odak bileşenin tamamından çıkınca alan dokunulmuş sayılır. */
   protected handleFocusOut(event: FocusEvent) {
     const next = event.relatedTarget;

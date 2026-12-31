@@ -23,6 +23,13 @@ export type {
   SliderThumbAlignment,
 } from "../../../components/form/slider/IProps";
 
+export type { IInputConfig, InputIconPosition } from "../../../components/form/input/IProps";
+export type { ISelectConfig, ISelectStatus } from "../../../components/form/select/IProps";
+export type { IPageChange } from "../../../components/navigation/pagination/IProps";
+export type { DateRangeValue, IDatePickerConfig } from "../../../components/form/date-picker/IProps";
+export type { IUploadSelection } from "../../../components/form/upload/IProps";
+export type { ITextEditorList, TextEditorTool } from "../../../components/form/text-editor/IProps";
+
 export type { IRatingConfig, IRatingTexts, RatingHighlight, RatingSize } from "../../../components/form/rating/IProps";
 
 export type {

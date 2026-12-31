@@ -15,7 +15,10 @@
   har-radio,
   har-radio-card,
   har-row,
+  har-select,
+  har-date-picker,
   har-steps,
+  har-text-editor,
   har-tooltip
 ) {
   display: block;

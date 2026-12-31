@@ -110,6 +110,8 @@ React bileşeninin kök elemanı Angular'da **host** elemandır. Fazladan sarmal
 
 - `providers` ile verilen bağlam bileşenin kendi şablonundaki parçalara da ulaşır. Ulaşmaması gerekiyorsa `viewProviders` ile `null` verilir (bkz. `form/button/action`).
 - Verilmediğinde kendi değerini tutan ya da saklayan alanlar (`currentStep`, `activeTab`, `collapsed`, `sizes`) `model()` yerine `input()` + `xChange = output()` ile yazılır. `[(x)]` yine çalışır, bağlanmazsa iç state kullanılır.
+- Metin alanlarında (`form/input` ailesi) değer `input()` + `valueChange = output()` ile yazılır: üst bileşen yeni değeri kabul etmezse alandaki metin geri alınır. Çizim beklenmeden yazılan metin alana hemen işlenir; hızlı yazarken harf kaybolmaz.
+- Native bir olayla aynı adı taşıyan output yazılmaz (`change`, `input`, `select`); içerideki alanın olayı yukarı çıkıp dinleyiciyi ikinci kez çalıştırır. Yerine `pageChange`, `selectionChange` gibi adlar kullanılır.
 - Boolean prop'lar `booleanAttribute` ile bildirilir; `<button harButton loading>` yazımı böyle çalışır.
 
 ## 5. İsimlendirme
