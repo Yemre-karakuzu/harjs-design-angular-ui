@@ -41,6 +41,9 @@ export class HarInputPhone extends HarInputBase {
   readonly options = input<IPhoneProps["options"]>();
   readonly option = model<string>();
 
+  // refs
+  private _forward = false;
+
   // variables
   protected readonly selected = computed(() => this.options()?.find((option) => option.value === this.option()));
 
@@ -57,8 +60,15 @@ export class HarInputPhone extends HarInputBase {
     return PHONE.FormatByMask(this.selected()?.value as string, String(value ?? ""));
   }
 
+  // Delete tuşu Backspace'ten yalnız bu olayda ayrılır
+  protected override handleInput(event: Event) {
+    this._forward = (event as InputEvent).inputType === "deleteContentForward";
+    super.handleInput(event);
+  }
+
   protected override handleText(typed: string) {
-    this.change(this.toText(typed), typed);
+    const next = PHONE.ReadTyped(this.text(), typed, this._forward);
+    this.change(this.toText(next), next);
   }
 
   protected handleSelect(option: Option | Option[] | undefined) {
