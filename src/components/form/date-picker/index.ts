@@ -36,6 +36,7 @@ import {
   shouldDisableEndMinute,
   shouldUseNativeDatePicker,
   toCalendarDay,
+  toLocalValue,
   toMoment,
 } from "./helpers";
 import type { Moment, MomentMode, Shortcut } from "./helpers";
@@ -942,7 +943,8 @@ export class HarDatePicker<T extends string | DateRangeValue = string | DateRang
   }
 
   protected toInputValue(value: string): string | undefined {
-    return value ? DATE.ParseValue(value, this.mode().isClock, this.mode().isOnlyClock) : undefined;
+    if (!value) return undefined;
+    return DATE.ParseValue(toLocalValue(value, this.mode()), this.mode().isClock, this.mode().isOnlyClock);
   }
 
   protected getInputValue(field: Field): string {
@@ -951,6 +953,6 @@ export class HarDatePicker<T extends string | DateRangeValue = string | DateRang
   }
 
   protected toDisplay(raw: string): string {
-    return DATE.FormatDisplay(raw, this.mode().isClock, this.mode().isOnlyClock);
+    return DATE.FormatDisplay(toLocalValue(raw, this.mode()), this.mode().isClock, this.mode().isOnlyClock);
   }
 }
