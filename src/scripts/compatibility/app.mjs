@@ -8,23 +8,31 @@ import {
   HAR_BUTTON,
   HAR_CHECKBOX,
   HAR_GRID_SYSTEM,
+  HAR_LAYOUT,
   HAR_RADIO,
+  HAR_SPLITTER,
   HAR_TIMELINE,
   HAR_TYPOGRAPHY,
+  HAR_WIZARD,
   HarAccordion,
   HarAlert,
+  HarBreadcrumb,
   HarCard,
   HarChip,
   HarConfirmService,
   HarDivider,
+  HarDrawer,
   HarEmptyState,
   HarIcon,
   HarLoading,
   HarLoadingService,
+  HarMenu,
+  HarModal,
   HarNotification,
   HarNotificationService,
   HarPaper,
   HarPie,
+  HarPopover,
   HarPopupConfirm,
   HarProgress,
   HarRating,
@@ -33,9 +41,14 @@ import {
   HarSkeleton,
   HarSlider,
   HarSpinner,
+  HarSteps,
   HarSwitch,
+  HarTabs,
+  HarToggleTip,
   HarTooltip,
+  HarTour,
 } from "@harjs/angular-ui";
+import type { NavigationMenuProps } from "@harjs/angular-ui/types";
 
 @Component({
   selector: "app-root",
@@ -43,7 +56,8 @@ import {
     FormsModule, ReactiveFormsModule, HAR_AVATAR, HAR_BADGE, HAR_BUTTON, HAR_CHECKBOX, HAR_GRID_SYSTEM, HAR_RADIO, HAR_TIMELINE, HAR_TYPOGRAPHY,
     HarAccordion, HarAlert, HarCard, HarChip, HarDivider, HarEmptyState, HarIcon, HarLoading, HarNotification, HarPaper,
     HarPie, HarPopupConfirm, HarProgress, HarRating, HarSearchField, HarSegmentedControl, HarSkeleton,
-    HarSlider, HarSpinner, HarSwitch, HarTooltip,
+    HarSlider, HarSpinner, HarSwitch, HarTooltip, HAR_LAYOUT, HAR_SPLITTER, HAR_WIZARD, HarBreadcrumb, HarDrawer,
+    HarMenu, HarModal, HarPopover, HarSteps, HarTabs, HarToggleTip, HarTour,
   ],
   template: \`
     <ng-template #custom><svg harIcon="Trash" [size]="20" /></ng-template>
@@ -97,6 +111,27 @@ import {
     <har-search-field placeholder="Search" [shortcut]="['Ctrl', 'K']" [(ngModel)]="query" name="query" (clear)="save()" />
     <har-slider label="Volume" [(value)]="volume" (changeEnd)="volume.set($event)" [config]="{ showValue: true, marks: [0, { value: 50, label: 'Half' }] }" />
     <har-slider multiple aria-label="Price" [(ngModel)]="price" name="price" [config]="{ thumb: { icon: 'Check', tooltip: true } }" />
+
+    <har-popover title="Title" message="Message" confirmable (confirm)="save()"><button harButton>Open</button></har-popover>
+    <har-toggle-tip content="Tip" [defaultOpen]="true" /><har-toggle-tip [content]="custom"><button harButton>Tip</button></har-toggle-tip>
+    <har-modal title="Title" [(open)]="active" [footer]="custom">Content</har-modal>
+    <har-drawer title="Title" name="drawer" placement="left" [(open)]="active" [tabs]="steps" [content]="step" (close)="save()" />
+    <har-tabs name="tabs" [tabs]="steps" [content]="step" [(activeTab)]="index" /><har-tabs name="stored" [tabs]="steps" orientation="vertical">Shared</har-tabs>
+    <har-tour name="tour" [steps]="[{ target: 'main', title: 'Title', description: 'Message' }]" [(open)]="active" (finish)="save()" />
+    <ng-template #step let-step let-order="index" let-errors="errors">{{ step.title }} {{ order }}</ng-template>
+    <nav harBreadcrumb [items]="[{ label: 'Home', href: '/' }, { label: custom, menu: [{ label: 'Other', href: '/other' }] }, { label: 'Page' }]" [maxItems]="2" separator="›"></nav>
+    <har-steps name="steps" [steps]="steps" [content]="step" [(currentStep)]="index" /><har-steps name="flow" [steps]="steps" direction="vertical" [config]="{ header: true }"><button harButton>Extra</button></har-steps>
+    <har-wizard name="wizard" title="Wizard" [steps]="steps" [content]="step" (completed)="save()" />
+    <har-wizard-drawer name="wizard-drawer" title="Wizard" [steps]="steps" [content]="step" [(open)]="active" />
+    <har-layout name="shell" [headerHeight]="56" [theme]="{ common: { background: 'white' } }">
+      <aside harLayoutSider [logo]="{ default: 'HARJS', mini: 'H' }" footer="Footer" defaultCollapsed><nav harMenu [data]="menu"></nav></aside>
+      <har-layout><header harLayoutHeader [actions]="custom">Header</header><main harLayoutContent><section harLayoutSection maxWidth="960px">Section</section></main><footer harLayoutFooter>Footer</footer></har-layout>
+    </har-layout>
+    <nav harMenu variant="horizontal" [data]="menu"></nav>
+    <har-splitter #splitter [config]="{ resetOnDoubleClick: true }" (resizeEnd)="save()">
+      <har-splitter-panel [config]="{ defaultSize: '240px', collapsible: true }" (collapse)="save()"><button harButton (click)="splitter.toggle(0)">Toggle</button></har-splitter-panel>
+      <har-splitter-panel>Content</har-splitter-panel>
+    </har-splitter>
   \`,
 })
 export class App {
@@ -108,6 +143,9 @@ export class App {
   protected readonly accepted = new FormControl({ value: true, disabled: true });
   protected readonly single = signal<string | number | boolean | null | undefined>("day");
   protected readonly volume = signal(40);
+  protected readonly index = signal(0);
+  protected readonly steps = [{ key: "one", title: "One" }, { key: "two", title: "Two" }];
+  protected readonly menu: NavigationMenuProps[] = [{ key: "home", render: "Home", icon: "Check" }, { key: "group", type: "group", render: "Group", submenu: [{ key: "child", render: "Child" }] }, { key: "line", type: "divider" }];
   protected query = "";
   protected price = [20, 60];
   protected score = 3;

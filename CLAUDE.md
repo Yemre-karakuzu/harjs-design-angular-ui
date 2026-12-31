@@ -109,6 +109,7 @@ React bileşeninin kök elemanı Angular'da **host** elemandır. Fazladan sarmal
 | `Button.Group` | `HarButtonGroup`, seçicisi `har-button-group`; hepsi `HAR_BUTTON` dizisinde |
 
 - `providers` ile verilen bağlam bileşenin kendi şablonundaki parçalara da ulaşır. Ulaşmaması gerekiyorsa `viewProviders` ile `null` verilir (bkz. `form/button/action`).
+- Verilmediğinde kendi değerini tutan ya da saklayan alanlar (`currentStep`, `activeTab`, `collapsed`, `sizes`) `model()` yerine `input()` + `xChange = output()` ile yazılır. `[(x)]` yine çalışır, bağlanmazsa iç state kullanılır.
 - Boolean prop'lar `booleanAttribute` ile bildirilir; `<button harButton loading>` yazımı böyle çalışır.
 
 ## 5. İsimlendirme
@@ -122,7 +123,7 @@ React bileşeninin kök elemanı Angular'da **host** elemandır. Fazladan sarmal
 ## 6. Davranış kuralları
 
 - **SSR güvenliği:** `window` ve `document` yalnızca `afterNextRender`, `afterRenderEffect` ya da handler içinde kullanılır. `effect` sunucuda da çalışır. Portal içeriği hydration bitince çizilir.
-- **Overlay'ler:** ESC ile kapanma, dışarı tıklama, odak yönetimi ve odağı geri verme zorunludur. Örnek: `feedback/popup-confirm`.
+- **Overlay'ler:** ESC ile kapanma, dışarı tıklama, odak yönetimi ve odağı geri verme zorunludur. Örnek: `feedback/popup-confirm`. Panel `hooks/useFollow` ile hedefini izler, tetikleyicinin `aria-*` nitelikleri `hooks/useTriggerAttributes` ile yazılır.
 - **Erişilebilirlik:** Doğru `role` ve `aria-*` nitelikleri kullanılır, klavye ile gezinme sağlanır.
 - **Listeler:** Sıralanabilen ya da değişebilen listelerde `track $index` kullanılmaz, kararlı bir id kullanılır.
 - **HTML enjeksiyonu:** `bypassSecurityTrustHtml` yalnızca kaçışlanmış ya da temizlenmiş içerikle kullanılır.

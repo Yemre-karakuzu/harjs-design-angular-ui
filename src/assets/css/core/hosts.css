@@ -11,9 +11,11 @@
   har-grid,
   har-grid-item,
   har-loading,
+  har-popover,
   har-radio,
   har-radio-card,
   har-row,
+  har-steps,
   har-tooltip
 ) {
   display: block;

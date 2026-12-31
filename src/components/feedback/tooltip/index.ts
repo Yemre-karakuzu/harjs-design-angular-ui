@@ -94,7 +94,7 @@ export class HarTooltip {
     afterRenderEffect((onCleanup) => {
       if (!this._tooltip()) return;
 
-      const target = this.getDescribedElement();
+      const target = OVERLAY.GetTrigger(this._trigger().nativeElement);
       if (!target) return;
       const own = target.getAttribute("aria-describedby");
       target.setAttribute("aria-describedby", [own, this.uid].filter(Boolean).join(" "));
@@ -172,14 +172,6 @@ export class HarTooltip {
     if (event.key !== "Escape" || !this.internalOpen() || this.open() !== undefined) return;
     event.stopPropagation();
     this.dismiss();
-  }
-
-  /** Özel elemanlarda (`har-switch` gibi) odak içerideki alana gider; açıklama da ona yazılır. */
-  private getDescribedElement(): Element | null {
-    const { children } = this._trigger().nativeElement;
-    if (children.length !== 1) return null;
-    const [child] = Array.from(children) as HTMLElement[];
-    return child.localName.startsWith("har-") ? (OVERLAY.GetFocusable(child)[0] ?? child) : child;
   }
 
   private updatePosition() {
