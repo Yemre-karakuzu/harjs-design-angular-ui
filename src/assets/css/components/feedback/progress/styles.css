@@ -419,12 +419,11 @@
     animation: none;
   }
 
-  .har-progress.is-idle > .bar::after {
-    opacity: 0;
-  }
-
+  /* 0 değerinin animasyonu daha özgül seçicilerle verilir; yukarıdaki kural onu durdurmaz */
+  .har-progress.is-idle > .bar::after,
   .har-progress.is-idle.type-circle > svg > .shine {
     opacity: 0;
+    animation: none;
   }
 
   .har-progress > .value,
