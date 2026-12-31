@@ -133,7 +133,7 @@ const pad = (value: number) => String(value).padStart(2, "0");
     "[attr.aria-describedby]": "null",
   },
   template: `
-    @if (placeholder()) {
+    @if (hasFloatingLabel()) {
       <label #floating>{{ validation() ? "* " : "" }}{{ placeholder() }}</label>
     }
 
@@ -585,9 +585,13 @@ export class HarDatePicker<T extends string | DateRangeValue = string | DateRang
       ...getEmpty("next", trailing),
     ];
   });
+  /** Tekli seçimde `label` alanın üstünde durur; placeholder da yüzen etiket olursa iki yazı üst üste biner. */
+  protected readonly hasFloatingLabel = computed(
+    () => Boolean(this.placeholder()) && (this.multiple() || !this.label()),
+  );
   /** Etiketin çerçevede açtığı boşluk, etiketin genişliği kadardır. */
   protected readonly _clipPath = computed(() => {
-    if (!this.placeholder() || this.placeholderWidth() <= 0) return null;
+    if (!this.hasFloatingLabel() || this.placeholderWidth() <= 0) return null;
     const clip = `calc(${this.placeholderWidth()}px + 7px)`;
     return `polygon(-15px 0, 10px -5px, 10px 5px, ${clip} 5px, ${clip} -5px, 100% -70px, calc(100% + 5px) calc(100% + 5px), -5px calc(100% + 5px))`;
   });
