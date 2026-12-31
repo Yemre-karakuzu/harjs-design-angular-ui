@@ -9,8 +9,20 @@ export {
   HarButtonGroup,
   HarButtonSplit,
 } from "./components/form/button";
+export { HarRating } from "./components/form/rating";
+export { HarSegmentedControl } from "./components/form/segmented-control";
+export { HarSwitch } from "./components/form/switch";
 
 // Data Display
+export { HarAccordion } from "./components/data-display/accordion";
+export { HAR_AVATAR, HarAvatar, HarAvatarGroup } from "./components/data-display/avatar";
+export { HAR_BADGE, HarBadge, HarBadgeRibbon } from "./components/data-display/badge";
+export { HarCard } from "./components/data-display/card";
+export { HarChip } from "./components/data-display/chip";
+export { HarDivider } from "./components/data-display/divider";
+export { HarEmptyState } from "./components/data-display/empty-state";
+export { HarPaper } from "./components/data-display/paper";
+export { HAR_TIMELINE, HarTimeline, HarTimelineItem } from "./components/data-display/timeline";
 export {
   HAR_TYPOGRAPHY,
   HarBlockquote,
@@ -25,7 +37,12 @@ export { HarAlert } from "./components/feedback/alert";
 export { HarLoading } from "./components/feedback/loading";
 export { HarNotification } from "./components/feedback/notification";
 export { HarPopupConfirm } from "./components/feedback/popup-confirm";
+export { HarProgress } from "./components/feedback/progress";
+export { HarSkeleton } from "./components/feedback/skeleton";
 export { HarSpinner } from "./components/feedback/spinner";
+
+// Charts
+export { HarPie } from "./components/charts/pie";
 
 // Layout
 export {

@@ -39,6 +39,16 @@ export class Save {
 }
 ```
 
+## Forms
+
+Form components use two-way binding, and also work with `@angular/forms`.
+
+```html
+<har-switch label="Active" [(checked)]="active" />
+<har-rating [(ngModel)]="score" />
+<har-segmented-control aria-label="Period" [options]="options" [formControl]="period" />
+```
+
 ## Services
 
 Notifications, confirm dialogs and the loading overlay are services. They need no provider component.
